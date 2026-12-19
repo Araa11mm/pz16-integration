@@ -1,0 +1,477 @@
+{
+  "date": "2026-12-19",
+  "compose_project": "pz16-integration",
+  "docker_desktop": "4.103.0",
+  "docker_engine": "29.10.2",
+  "docker_compose": "5.8.1",
+  "wsl": "3.0.5.0",
+  "image": "postgres:16",
+  "database": "notes_test",
+  "host_port": 54321,
+  "parallel_limit": 4,
+  "primary_run": {
+    "repetitions": 1,
+    "top_level_passes": [
+      {
+        "name": "TestMissingNote",
+        "elapsed_seconds": 0.07
+      },
+      {
+        "name": "TestCreateAndGetNote",
+        "elapsed_seconds": 0.07
+      },
+      {
+        "name": "TestDeleteNote",
+        "elapsed_seconds": 0.08
+      },
+      {
+        "name": "TestUpdateNoteAndDatabaseTrigger",
+        "elapsed_seconds": 0.08
+      },
+      {
+        "name": "TestDatabaseTransactionRollback",
+        "elapsed_seconds": 0.06
+      },
+      {
+        "name": "TestListPaginationAndFilter",
+        "elapsed_seconds": 0.05
+      },
+      {
+        "name": "TestInvalidRequestsLeaveDatabaseUnchanged",
+        "elapsed_seconds": 0.06
+      }
+    ],
+    "named_subtest_passes": 13,
+    "package_elapsed_seconds": 0.229,
+    "http_checks": [
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/999999",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/notes/1",
+        "status": 204
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/notes/999999",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/notes/999999",
+        "status": 404
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/notes/1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 404
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/notes/1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/abc",
+        "status": 400
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/0",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/notes/1",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 415
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?limit=0",
+        "status": 400
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?offset=-1",
+        "status": 400
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?limit=1&offset=1&q=ALP",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?offset=100",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 404
+      }
+    ],
+    "shuffle_seed": null
+  },
+  "repeated_shuffled_run": {
+    "repetitions": 2,
+    "top_level_passes": [
+      {
+        "name": "TestCreateAndGetNote",
+        "elapsed_seconds": 0.06
+      },
+      {
+        "name": "TestListPaginationAndFilter",
+        "elapsed_seconds": 0.06
+      },
+      {
+        "name": "TestDeleteNote",
+        "elapsed_seconds": 0.07
+      },
+      {
+        "name": "TestUpdateNoteAndDatabaseTrigger",
+        "elapsed_seconds": 0.07
+      },
+      {
+        "name": "TestMissingNote",
+        "elapsed_seconds": 0.07
+      },
+      {
+        "name": "TestDatabaseTransactionRollback",
+        "elapsed_seconds": 0.07
+      },
+      {
+        "name": "TestInvalidRequestsLeaveDatabaseUnchanged",
+        "elapsed_seconds": 0.07
+      },
+      {
+        "name": "TestCreateAndGetNote",
+        "elapsed_seconds": 0.06
+      },
+      {
+        "name": "TestMissingNote",
+        "elapsed_seconds": 0.06
+      },
+      {
+        "name": "TestDeleteNote",
+        "elapsed_seconds": 0.07
+      },
+      {
+        "name": "TestListPaginationAndFilter",
+        "elapsed_seconds": 0.07
+      },
+      {
+        "name": "TestInvalidRequestsLeaveDatabaseUnchanged",
+        "elapsed_seconds": 0.06
+      },
+      {
+        "name": "TestDatabaseTransactionRollback",
+        "elapsed_seconds": 0.05
+      },
+      {
+        "name": "TestUpdateNoteAndDatabaseTrigger",
+        "elapsed_seconds": 0.06
+      }
+    ],
+    "named_subtest_passes": 26,
+    "package_elapsed_seconds": 0.355,
+    "http_checks": [
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?limit=1&offset=1&q=ALP",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?offset=100",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/notes/1",
+        "status": 204
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/notes/1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 404
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/notes/1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/999999",
+        "status": 404
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/notes/999999",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/abc",
+        "status": 400
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/0",
+        "status": 400
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/notes/999999",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/notes/1",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 415
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?limit=0",
+        "status": 400
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?offset=-1",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/999999",
+        "status": 404
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/notes/1",
+        "status": 204
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/notes/999999",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?limit=1&offset=1&q=ALP",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 404
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/notes/999999",
+        "status": 404
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/notes/1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?offset=100",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/abc",
+        "status": 400
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/0",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 400
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/notes/1",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "status": 415
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?limit=0",
+        "status": 400
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes?offset=-1",
+        "status": 400
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 200
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/notes/1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/notes/1",
+        "status": 404
+      }
+    ],
+    "shuffle_seed": "1797667227367094100"
+  },
+  "leftover_test_schemas": 0
+}

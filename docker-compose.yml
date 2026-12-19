@@ -1,0 +1,20 @@
+name: pz16-integration
+services:
+  pg:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: notes_test
+    ports:
+      - "127.0.0.1:54321:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d notes_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    volumes:
+      - pg_test_data:/var/lib/postgresql/data
+volumes:
+  pg_test_data:
